@@ -1,0 +1,24 @@
+flowchart LR
+
+    subgraph Rover System
+        SENS[Sensor System]
+        CTRL[Control System]
+        MOB[Mobility System]
+        PWR[Power System]
+        LOG[Data Logging System]
+    end
+
+    ENV[Environment]
+
+    ENV -->|Physical World| SENS
+    SENS -->|Sensor Data| CTRL
+
+    CTRL ==>|Motor Commands| MOB
+    MOB ==>|Movement / Interaction| ENV
+
+    CTRL -->|Sensor / State Data| LOG
+
+    PWR -.->|Electrical Power| SENS
+    PWR -.->|Electrical Power| CTRL
+    PWR -.->|Electrical Power| MOB
+    PWR -.->|Electrical Power| LOG
